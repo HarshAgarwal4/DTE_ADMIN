@@ -5,13 +5,6 @@ import Loading from "../pages/LoadingPage.jsx";
 
 const AuthorizationRoute = ({ children, roles }) => {
   const { user, loading } = useContext(AppContext);
-  const [role, setRole] = useState([]);
-
-  useEffect(() => {
-    if (user?.role) {
-      setRole(Array.isArray(user.role) ? user.role : [user.role]);
-    }
-  }, [user]);
 
   if (loading) {
     return <Loading />;
@@ -22,7 +15,7 @@ const AuthorizationRoute = ({ children, roles }) => {
   }
 
   const hasPermission = user.role.some(r => roles.includes(r));
-  console.log("User roles:", role, "Allowed roles:", roles, "Has permission:", hasPermission);
+  console.log("User roles:", user.role, "Allowed roles:", roles, "Has permission:", hasPermission);
 
   if (hasPermission) {
     return children;
